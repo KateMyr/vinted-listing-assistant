@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vinted Listing Assistant"
+  short_description: "Prepare listings from seller photos and track repeat runs"
+  default_prompt: "Use $vinted-listing-assistant to turn my item photos into listings."
