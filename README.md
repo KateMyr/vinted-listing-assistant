@@ -1,8 +1,16 @@
 # Vinted Listing Assistant
 
-Give the assistant a photo of two pairs of trousers, then a close-up of each label. Get one bundle listing, a price suggestion and an ordered photo list. Come back tomorrow with a clearer label and it can update the same listing.
+Turn a handful of wardrobe photos into a listing you can paste into Vinted. The assistant groups the photos, reads labels and keeps track of what you’ve already prepared.
 
-![Example photo grouping and resulting listing](docs/bundle-example.svg)
+![Two pairs of corduroy trousers in olive and rust, beside a close-up showing size 74 on both waistbands.](docs/corduroy-set.jpg)
+
+### One bundle, ready to list
+
+> **Set van twee ribbroeken · maat 74**  
+> Twee ribbroeken met elastische taille, één olijfgroen en één roestbruin. Beide in goede gebruikte staat.  
+> **€8 voor de set**
+
+The labels supply the size. In this example, the seller supplies the condition and €8 asking price.
 
 ## Try it in Codex
 
@@ -12,7 +20,7 @@ Give the assistant a photo of two pairs of trousers, then a close-up of each lab
 
 > Use $vinted-listing-assistant. I sell on Vinted NL in euros. Write in Dutch, except for books, which should use the book’s language. Treat items I photograph together as one bundle. Prepare my attached photos for listing.
 
-**Try it without personal photos.** Attach the two illustrated sample cards from the docs folder, [overview](docs/demo-overview.png) and [label](docs/demo-label.png). Use the prompt above and add “Both pairs are in good used condition. My target price for the set is €8.” Expect one Dutch pack for two pairs, size 74, with the overview first. The cards are synthetic teaching examples. Use your own photos for real listings.
+**Try the example.** Download the [bundle overview](docs/bundle.jpg) and [size labels](docs/size-label.jpg). Attach both to the same message and add “Both pairs are in good used condition. My target price for the set is €8.” You should get one Dutch listing covering both pairs. These demo photos are AI-generated.
 
 **Using ChatGPT with skill import?** Ask it to install the included skill folder, or use the shared skill in your directory. In a chat without skill support, attach the SKILL.md and references/ledger.md files and ask it to follow them. This last option gives you a manual session.
 
@@ -42,7 +50,11 @@ Verify the first run by opening its result and ledger. Upload the same photos ag
 
 Copy the pack into Vinted, upload the original item photos in the suggested order and post it. Give the assistant the resulting link or status. A submission marked processing can be reconciled later. The included skill also drafts offer replies. Vinted NL restricts external software unless Vinted allows its use, so this release provides a manual marketplace handoff. [Vinted terms](https://www.vinted.nl/terms-and-conditions)
 
-![How a listing moves from photo review to publication](docs/listing-states.svg)
+| If the seller sees… | What happens next |
+| --- | --- |
+| A size label is unreadable | Send a clearer photo. The assistant updates the existing draft. |
+| Vinted shows “processing” | Keep the item pending until the seller can confirm publication. |
+| It is unclear whether a submission succeeded | Check the wardrobe before submitting again. |
 
 ## Lessons from the original workflow
 
